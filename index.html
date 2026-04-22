@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="label">Personal finance</p>
+        <h1>Expense Tracker</h1>
+        <p class="intro">
+          A simple app to track income, expenses, balance, and recent transactions.
+        </p>
+      </div>
+
+      <div class="balance-card">
+        <p>Current balance</p>
+        <h2 id="balance">₹0</h2>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card income">
+        <p>Total income</p>
+        <h2 id="incomeTotal">₹0</h2>
+      </article>
+
+      <article class="summary-card expense">
+        <p>Total expense</p>
+        <h2 id="expenseTotal">₹0</h2>
+      </article>
+
+      <article class="summary-card count">
+        <p>Transactions</p>
+        <h2 id="transactionCount">0</h2>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <form class="form-card" id="transactionForm">
+        <h2>Add transaction</h2>
+
+        <label for="title">Title</label>
+        <input id="title" type="text" placeholder="Salary, groceries, rent" required>
+
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="1" step="1" placeholder="Enter amount" required>
+
+        <label for="type">Type</label>
+        <select id="type" required>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="Salary">Salary</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Add transaction</button>
+        <p class="message" id="message">Transactions are saved in your browser.</p>
+      </form>
+
+      <section class="list-card">
+        <div class="list-header">
+          <div>
+            <h2>Recent transactions</h2>
+            <p>Filter and manage your records</p>
+          </div>
+
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          No transactions yet. Add your first record from the form.
+        </div>
+
+        <div class="transactions" id="transactions"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
